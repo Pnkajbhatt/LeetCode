@@ -1,0 +1,25 @@
+class Solution {
+    public int[] sortArrayByParityII(int[] nums) {
+        int left = 0;
+        int right = nums.length-1;
+
+        while(left < nums.length && right >= 0){
+            if(nums[left] % 2 != 0 && nums[right] % 2 == 0){
+                int temp = nums[left];
+                nums[left] = nums[right];
+                nums[right] = temp;
+                left = left + 2;
+                right = right - 2;
+            }
+            else if(nums[left] % 2 == 0){
+                left = left + 2;
+            }
+            else if(nums[right] % 2 != 0){
+                right = right - 2;
+            }
+        }
+
+        return nums;
+
+    }
+}
