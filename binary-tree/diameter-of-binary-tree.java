@@ -1,0 +1,19 @@
+ 
+class Solution {
+    public int diameterOfBinaryTree(TreeNode root) {
+        int[] maxi = new int[1];
+        diameterhelper(root,maxi);
+        return maxi[0];
+    }
+
+    public Integer diameterhelper(TreeNode root, int[] maxi){
+        if(root == null) return 0;
+            int left = diameterhelper(root.left , maxi);
+            int right = diameterhelper(root.right , maxi);
+
+            maxi[0] = Math.max(maxi[0], left + right);
+
+            return 1 + Math.max(left,right);
+
+        }
+}
