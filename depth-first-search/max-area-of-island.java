@@ -1,4 +1,5 @@
 class Solution {
+    
     public int maxAreaOfIsland(int[][] grid) {
         int m = grid.length;
         int n = grid[0].length;
@@ -15,7 +16,6 @@ class Solution {
 
             }
         }
-
         return count;
     }
 
@@ -33,4 +33,5 @@ class Solution {
                 dfs(grid, i, j - 1, vis) +
                 dfs(grid, i, j + 1, vis);
     }
+    
 }
